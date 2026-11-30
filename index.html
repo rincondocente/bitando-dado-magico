@@ -6,13 +6,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BITANDO | Dado Mágico</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
 :root {
-  --fondo: #f3f5ff;
-  --principal: #6554c0;
-  --secundario: #ffb84d;
-  --texto: #292943;
-  --tarjeta: #ffffff;
+  --navy: #10264A;
+  --blue: #1765A5;
+  --cyan: #42BDE8;
+  --purple: #7568CE;
+  --yellow: #F5A623;
+  --background: #F1F6FC;
+  --text: #233650;
+  --white: #FFFFFF;
 }
 
 * {
@@ -21,144 +28,257 @@
 
 body {
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: var(--fondo);
-  color: var(--texto);
-  text-align: center;
+  font-family: 'Nunito', sans-serif;
+  background: var(--background);
+  color: var(--text);
 }
 
 header {
-  background: var(--principal);
+  background: var(--navy);
   color: white;
-  padding: 22px 15px;
+  padding: 20px;
+  text-align: center;
 }
 
 .logo {
   font-size: 34px;
   font-weight: 900;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
 }
 
 header p {
-  margin: 6px 0 0;
+  margin: 2px 0 0;
+  color: var(--cyan);
+  font-size: 14px;
+  font-weight: 700;
 }
 
 main {
-  max-width: 650px;
-  margin: 25px auto;
-  padding: 15px;
+  max-width: 760px;
+  margin: 28px auto;
+  padding: 16px;
 }
 
 .panel {
-  background: var(--tarjeta);
-  padding: 22px;
-  border-radius: 22px;
-  box-shadow: 0 5px 18px #00000012;
+  background: white;
+  padding: 25px;
+  border-radius: 24px;
+  box-shadow: 0 8px 25px #10264A12;
   margin-bottom: 20px;
 }
 
-h2 {
-  color: var(--principal);
-  margin-top: 0;
+h1 {
+  color: var(--blue);
+  text-align: center;
+  font-size: 27px;
+  margin: 0 0 5px;
+  font-weight: 900;
+}
+
+.subtitle {
+  text-align: center;
+  color: #63758B;
+  margin: 0 0 22px;
 }
 
 label {
   display: block;
-  font-weight: bold;
+  font-weight: 800;
+  color: var(--navy);
   margin: 17px 0 8px;
 }
 
 select {
   width: 100%;
   padding: 13px;
-  border: 2px solid #dedaf5;
-  border-radius: 12px;
-  font-size: 16px;
+  border: 2px solid #DCE7F3;
+  border-radius: 13px;
   background: white;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--navy);
+  font-weight: 700;
+}
+
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.designs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.design-option {
+  border: 2px solid #DCE7F3;
+  border-radius: 16px;
+  padding: 13px 8px;
+  background: white;
+  color: var(--navy);
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.design-option.active {
+  border: 3px solid var(--blue);
+  background: #EAF5FC;
+}
+
+.design-symbol {
+  display: block;
+  font-size: 35px;
+  margin-bottom: 5px;
+}
+
+.game-area {
+  text-align: center;
+  padding: 28px 10px;
+}
+
+.dice-stage {
+  perspective: 700px;
+  min-height: 230px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .dado {
-  width: 210px;
-  height: 210px;
-  margin: 25px auto;
-  background: var(--principal);
-  color: white;
-  border-radius: 30px;
+  width: 180px;
+  height: 180px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 75px;
-  font-weight: bold;
-  box-shadow: 0 9px 0 #43368e;
-  transition: transform 0.3s;
+  font-weight: 900;
+  position: relative;
+  transition: background 0.3s, box-shadow 0.3s;
 }
 
-.dado.lanzando {
-  transform: rotate(360deg) scale(0.9);
+/* ESTILO A: DADO 3D */
+
+.style-3d .dado {
+  color: white;
+  border-radius: 32px;
+  background: linear-gradient(145deg, #42BDE8, #1765A5 65%, #10264A);
+  border: 3px solid #FFFFFF80;
+  box-shadow:
+    inset 7px 7px 12px #FFFFFF55,
+    inset -8px -8px 15px #10264A55,
+    0 12px 0 #10264A,
+    0 20px 28px #10264A35;
+  transform: rotate(-5deg);
 }
 
-button {
-  border: none;
-  border-radius: 14px;
-  padding: 15px 25px;
-  font-size: 18px;
-  font-weight: bold;
-  cursor: pointer;
+/* ESTILO C: DADO TECNOLÓGICO */
+
+.style-tech .dado {
+  color: #FFFFFF;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #10264A, #39316F 55%, #1765A5);
+  border: 2px solid var(--cyan);
+  box-shadow:
+    inset 0 0 22px #42BDE855,
+    0 0 12px #42BDE8,
+    0 0 32px #7568CE,
+    0 0 55px #42BDE855;
+  transform: rotate(0deg);
 }
 
-#lanzar {
-  background: var(--secundario);
-  color: #49320a;
-  width: 100%;
-  max-width: 300px;
+/* ANIMACIÓN */
+
+@keyframes lanzar {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(100deg) scale(0.85); }
+  55% { transform: rotate(220deg) scale(1.08); }
+  80% { transform: rotate(310deg) scale(0.95); }
+  100% { transform: rotate(360deg) scale(1); }
 }
 
-button:focus-visible,
-select:focus-visible {
-  outline: 4px solid #222;
-  outline-offset: 3px;
+.dado.animando {
+  animation: lanzar 0.65s ease-in-out;
 }
 
 #resultado {
   font-size: 21px;
-  font-weight: bold;
-  min-height: 30px;
+  font-weight: 900;
+  color: var(--blue);
+  min-height: 35px;
+  margin: 22px 0;
+}
+
+#lanzar {
+  background: var(--yellow);
+  color: var(--navy);
+  padding: 17px 30px;
+  width: 100%;
+  max-width: 310px;
+  border: none;
+  border-radius: 16px;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #D18A12;
+  transition: transform 0.15s;
+}
+
+#lanzar:hover {
+  transform: translateY(-2px);
+}
+
+#lanzar:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #D18A12;
 }
 
 .conexion {
-  background: #f2f0ff;
-  padding: 15px;
-  border-radius: 14px;
-  margin-top: 18px;
+  margin-top: 28px;
+  padding: 17px;
+  background: #EAF5FC;
+  border-radius: 16px;
+}
+
+.conexion strong {
+  color: var(--blue);
+  font-size: 17px;
 }
 
 .estado {
-  font-weight: bold;
-  color: #6554c0;
-}
-
-.diseno-clasico .dado {
-  background: #6554c0;
-  border-radius: 30px;
-}
-
-.diseno-alegre .dado {
-  background: #ef7194;
-  border-radius: 50%;
-  box-shadow: 0 9px 0 #bd456b;
+  color: #267C56;
+  font-weight: 800;
+  margin: 7px 0;
 }
 
 footer {
-  padding: 20px;
-  color: #777;
-  font-size: 14px;
+  text-align: center;
+  background: var(--navy);
+  color: white;
+  padding: 18px;
+  font-size: 13px;
 }
 
-@media (max-width: 480px) {
+@media(max-width: 480px) {
+  .panel {
+    padding: 18px;
+  }
+
   .dado {
-    width: 175px;
-    height: 175px;
+    width: 155px;
+    height: 155px;
     font-size: 65px;
+  }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 </style>
@@ -168,54 +288,78 @@ footer {
 
 <header>
   <div class="logo">BITANDO</div>
-  <p>Jugamos, exploramos y aprendemos</p>
+  <p>APRENDER · CREAR · JUGAR</p>
 </header>
 
-<main id="app" class="diseno-clasico">
+<main>
 
-  <section class="panel">
-    <h2>🎲 DADO MÁGICO</h2>
-    <p>¡Elegí cómo querés jugar!</p>
+<section class="panel">
 
-    <label for="caras">Cantidad de caras</label>
-    <select id="caras">
-      <option value="6">6 caras</option>
-      <option value="10">10 caras</option>
-      <option value="15">15 caras</option>
-    </select>
+  <h1>🎲 DADO MÁGICO</h1>
+  <p class="subtitle">¡Elegí tu dado y preparate para jugar!</p>
 
-    <label for="tipo">Tipo de dado</label>
-    <select id="tipo">
-      <option value="numeros">Números</option>
-      <option value="iconos">Íconos</option>
-    </select>
+  <label for="caras">Cantidad de caras</label>
+  <select id="caras">
+    <option value="6">6 caras</option>
+    <option value="10">10 caras</option>
+    <option value="15">15 caras</option>
+  </select>
 
-    <label for="diseno">Diseño del dado</label>
-    <select id="diseno">
-      <option value="clasico">Diseño clásico</option>
-      <option value="alegre">Diseño alegre</option>
-    </select>
-  </section>
+  <label for="tipo">¿Qué tendrá tu dado?</label>
+  <select id="tipo">
+    <option value="numeros">Números</option>
+    <option value="iconos">Íconos</option>
+  </select>
 
-  <section class="panel">
-    <div id="dado" class="dado" aria-live="polite">?</div>
+  <label>Elegí el diseño de tu dado</label>
 
-    <p id="resultado" aria-live="polite">
-      ¡Preparados para lanzar!
+  <div class="designs">
+
+    <button class="design-option active"
+      id="opcion3d"
+      aria-pressed="true"
+      type="button">
+      <span class="design-symbol">🎲</span>
+      Dado 3D
+    </button>
+
+    <button class="design-option"
+      id="opcionTech"
+      aria-pressed="false"
+      type="button">
+      <span class="design-symbol">✨</span>
+      Dado tecnológico
+    </button>
+
+  </div>
+
+</section>
+
+<section class="panel game-area style-3d" id="gameArea">
+
+  <div class="dice-stage">
+    <div class="dado" id="dado" aria-label="Dado sin lanzar">?</div>
+  </div>
+
+  <p id="resultado" aria-live="polite">
+    ¡Preparados para lanzar!
+  </p>
+
+  <button id="lanzar" type="button">
+    🎲 LANZAR DADO
+  </button>
+
+  <div class="conexion">
+    <strong>⚡ CONEXIÓN MICRO:BIT</strong>
+    <p class="estado" id="estado">
+      Modalidad pantalla activa
     </p>
+    <small>
+      Próximamente podrás controlar el dado con tu Micro:bit USB.
+    </small>
+  </div>
 
-    <button id="lanzar">🎲 LANZAR DADO</button>
-
-    <div class="conexion">
-      <strong>Conexión Micro:bit</strong>
-      <p class="estado" id="estado">
-        Modalidad pantalla
-      </p>
-      <small>
-        Próximamente: control mediante Micro:bit USB.
-      </small>
-    </div>
-  </section>
+</section>
 
 </main>
 
@@ -224,13 +368,16 @@ footer {
 </footer>
 
 <script>
+
 const caras = document.getElementById("caras");
 const tipo = document.getElementById("tipo");
-const diseno = document.getElementById("diseno");
 const dado = document.getElementById("dado");
 const resultado = document.getElementById("resultado");
 const lanzar = document.getElementById("lanzar");
-const app = document.getElementById("app");
+
+const gameArea = document.getElementById("gameArea");
+const opcion3d = document.getElementById("opcion3d");
+const opcionTech = document.getElementById("opcionTech");
 
 const iconos = [
   "⭐", "❤️", "🐱", "🌈", "🚀",
@@ -238,35 +385,64 @@ const iconos = [
   "🌙", "🦋", "🎈", "🐢", "☀️"
 ];
 
-function actualizarDiseno() {
-  app.className = "diseno-" + diseno.value;
+let estiloActual = "3d";
+let lanzando = false;
+
+function cambiarEstilo(estilo) {
+
+  estiloActual = estilo;
+
+  gameArea.classList.remove("style-3d", "style-tech");
+  gameArea.classList.add(
+    estilo === "3d" ? "style-3d" : "style-tech"
+  );
+
+  opcion3d.classList.toggle("active", estilo === "3d");
+  opcionTech.classList.toggle("active", estilo === "tech");
+
+  opcion3d.setAttribute("aria-pressed", estilo === "3d");
+  opcionTech.setAttribute("aria-pressed", estilo === "tech");
 }
 
-diseno.addEventListener("change", actualizarDiseno);
+opcion3d.addEventListener("click", () => cambiarEstilo("3d"));
+opcionTech.addEventListener("click", () => cambiarEstilo("tech"));
 
 function lanzarDado() {
+
+  if (lanzando) return;
+
+  lanzando = true;
+  lanzar.disabled = true;
+
   const cantidad = Number(caras.value);
   const numero = Math.floor(Math.random() * cantidad) + 1;
 
-  dado.classList.remove("lanzando");
+  dado.classList.remove("animando");
   void dado.offsetWidth;
-  dado.classList.add("lanzando");
+  dado.classList.add("animando");
 
-  let valor;
+  let valor = tipo.value === "numeros"
+    ? numero
+    : iconos[numero - 1];
 
-  if (tipo.value === "numeros") {
-    valor = numero;
-  } else {
-    valor = iconos[numero - 1];
-  }
+  resultado.textContent = "¡Lanzando...!";
 
-  dado.textContent = valor;
-  resultado.textContent = "¡Salió: " + valor + "!";
+  window.setTimeout(() => {
+
+    dado.textContent = valor;
+    dado.setAttribute("aria-label", "Resultado: " + valor);
+    resultado.textContent = "¡Salió: " + valor + "!";
+
+    dado.classList.remove("animando");
+
+    lanzar.disabled = false;
+    lanzando = false;
+
+  }, 650);
 }
 
 lanzar.addEventListener("click", lanzarDado);
 
-actualizarDiseno();
 </script>
 
 </body>
