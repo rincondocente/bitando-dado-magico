@@ -8,316 +8,257 @@
 
 <style>
 :root {
-  --blue:#2389c9;
-  --dark:#17649b;
-  --light:#eaf6ff;
-  --ink:#23445e;
+  --blue: #2389c9;
+  --dark: #17649b;
+  --light: #eaf6ff;
+  --ink: #23445e;
+  --card: #ffffff;
 }
-* {box-sizing:border-box}
+
+* { box-sizing: border-box; }
+
 body {
-  margin:0;
-  padding:18px;
-  font-family:"Trebuchet MS",Arial,sans-serif;
-  color:var(--ink);
-  background:linear-gradient(145deg,#eaf7ff,#f8fbff,#e9f4ff);
+  margin: 0;
+  padding: 18px;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(145deg,#eaf7ff,#f8fbff,#e9f4ff);
 }
+
 .app {
-  max-width:760px;
-  margin:auto;
-  padding:25px;
-  background:white;
-  border-radius:25px;
-  box-shadow:0 8px 30px #245d8520;
+  max-width: 760px;
+  margin: auto;
+  background: white;
+  border-radius: 25px;
+  padding: 25px;
+  box-shadow: 0 8px 30px #245d8520;
 }
-header {text-align:center}
+
+header { text-align: center; }
+
 .logo {
-  color:var(--blue);
-  font-size:13px;
-  font-weight:bold;
-  letter-spacing:4px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 4px;
 }
+
 h1 {
-  margin:5px 0;
-  font-size:clamp(28px,6vw,42px);
-  color:var(--dark);
+  margin: 5px 0;
+  font-size: clamp(28px,6vw,42px);
+  color: var(--dark);
 }
-.subtitle {color:#65839a;margin-top:4px}
-.section {margin-top:23px}
+
+.subtitle { color: #65839a; margin-top: 4px; }
+
+.section {
+  margin-top: 23px;
+}
+
 .section-title {
-  margin-bottom:10px;
-  font-size:13px;
-  font-weight:bold;
-  letter-spacing:1px;
-  color:#66849a;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #66849a;
+  margin-bottom: 10px;
 }
+
 .options {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:9px;
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 9px;
 }
+
 .types {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
 }
-button {font:inherit;cursor:pointer}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
 .option {
-  padding:13px 5px;
-  border:2px solid #dceaf4;
-  border-radius:13px;
-  background:white;
-  color:var(--ink);
-  font-weight:bold;
-  transition:.2s;
+  border: 2px solid #dceaf4;
+  background: white;
+  border-radius: 13px;
+  padding: 13px 5px;
+  color: var(--ink);
+  font-weight: bold;
+  transition: .2s;
 }
+
 .option.active {
-  background:var(--light);
-  border-color:var(--blue);
-  color:var(--dark);
+  background: var(--light);
+  border-color: var(--blue);
+  color: var(--dark);
 }
+
+.option:focus-visible,
+.main-button:focus-visible {
+  outline: 3px solid #f4a62a;
+  outline-offset: 3px;
+}
+
 .option .big {
-  display:block;
-  margin-bottom:3px;
-  font-size:25px;
+  display: block;
+  font-size: 25px;
+  margin-bottom: 3px;
 }
-button:focus-visible {
-  outline:3px solid #f4a62a;
-  outline-offset:3px;
-}
+
 .game {
-  margin-top:25px;
-  padding:22px 12px;
-  border-radius:22px;
-  background:linear-gradient(145deg,#eaf6ff,#f5faff);
-  text-align:center;
+  margin-top: 25px;
+  background: linear-gradient(145deg,#eaf6ff,#f5faff);
+  border-radius: 22px;
+  padding: 22px 12px;
+  text-align: center;
 }
-.dice-stage {
-  min-height:245px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  perspective:800px;
-}
+
 .dice {
-  position:relative;
-  width:190px;
-  height:190px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:78px;
-  font-weight:bold;
-  color:#17649b;
-  transition:background .3s,color .3s;
-  user-select:none;
+  width: 190px;
+  height: 190px;
+  margin: 12px auto 18px;
+  background: white;
+  border-radius: 27px;
+  box-shadow: 0 9px 0 #b7d9ef, 0 12px 24px #376b9020;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 78px;
+  font-weight: bold;
+  color: var(--blue);
+  border: 3px solid #d7edfc;
+  transition: background .3s, color .3s;
+  overflow: hidden;
 }
 
-/* DISEÑO A: DADO 3D */
-.dice.physical {
-  width:180px;
-  height:180px;
-  border:5px solid #ffffff;
-  border-radius:30px;
-  background:linear-gradient(145deg,#ffffff,#cceaff);
-  box-shadow:
-    inset -10px -12px 18px #4b94c333,
-    inset 8px 8px 15px #ffffff,
-    0 13px 0 #9cc9e5,
-    0 20px 28px #376b9030;
-  transform:rotate(-5deg);
-}
-.dice.physical::before {
-  content:"";
-  position:absolute;
-  inset:9px;
-  border:2px solid #ffffffa8;
-  border-radius:22px;
-  pointer-events:none;
-}
-.dice.physical .face-value {
-  position:relative;
-  z-index:1;
-  text-shadow:0 2px 0 white,0 4px 8px #17649b25;
-}
-.dice.physical.rolling {
-  animation:physicalRoll .38s ease-in-out infinite;
-}
-@keyframes physicalRoll {
-  0% {transform:rotate(-12deg) rotateX(0deg) scale(.92)}
-  25% {transform:rotate(9deg) rotateY(35deg) scale(1.04)}
-  50% {transform:rotate(15deg) rotateX(35deg) scale(.96)}
-  75% {transform:rotate(-8deg) rotateY(-35deg) scale(1.04)}
-  100% {transform:rotate(-12deg) rotateX(0deg) scale(.92)}
+.dice.rainbow {
+  background: linear-gradient(135deg,#fff0a8,#ffd9e9,#d9edff,#d7ffe6);
+  border-color: white;
 }
 
-/* DISEÑO C: DADO TECNOLÓGICO */
-.dice.technology {
-  width:180px;
-  height:180px;
-  border:2px solid #6deaff;
-  border-radius:28px;
-  clip-path:polygon(25% 3%,75% 3%,97% 25%,97% 75%,75% 97%,25% 97%,3% 75%,3% 25%);
-  background:
-    linear-gradient(135deg,#142b62,#17204c 48%,#253f85);
-  color:#a5f7ff;
-  box-shadow:0 0 20px #24cfff80;
-  filter:drop-shadow(0 0 12px #18bfe9);
+.dice.rolling {
+  animation: roll .16s linear infinite;
 }
-.dice.technology::before {
-  content:"";
-  position:absolute;
-  inset:13px;
-  border:2px solid #56eaff80;
-  clip-path:polygon(25% 0,75% 0,100% 25%,100% 75%,75% 100%,25% 100%,0 75%,0 25%);
-  pointer-events:none;
+
+@keyframes roll {
+  0% { transform: rotate(-7deg) scale(.94); }
+  50% { transform: rotate(7deg) scale(1.04); }
+  100% { transform: rotate(-7deg) scale(.94); }
 }
-.dice.technology::after {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:repeating-linear-gradient(
-    0deg,transparent 0 17px,#6deaff12 18px 19px
-  );
-  pointer-events:none;
-}
-.dice.technology .face-value {
-  position:relative;
-  z-index:2;
-  text-shadow:0 0 12px #6deaff;
-}
-.dice.technology.rolling {
-  animation:techRoll .18s linear infinite;
-}
-@keyframes techRoll {
-  0% {transform:rotate(0deg) scale(.92);filter:brightness(1)}
-  50% {transform:rotate(8deg) scale(1.06);filter:brightness(1.5)}
-  100% {transform:rotate(-8deg) scale(.96);filter:brightness(1.1)}
-}
-.dice.technology .face-value {animation:glow 1.5s ease-in-out infinite}
-@keyframes glow {
-  0%,100% {text-shadow:0 0 8px #6deaff}
-  50% {text-shadow:0 0 22px #6deaff,0 0 35px #a35cff}
-}
-.dice .face-value {display:block}
+
 .main-button {
-  min-width:210px;
-  padding:15px 30px;
-  border:0;
-  border-radius:15px;
-  background:var(--blue);
-  color:white;
-  font-size:19px;
-  font-weight:bold;
-  box-shadow:0 5px 0 #17649b;
+  border: none;
+  border-radius: 15px;
+  background: var(--blue);
+  color: white;
+  padding: 15px 30px;
+  font-size: 19px;
+  font-weight: bold;
+  box-shadow: 0 5px 0 #17649b;
+  min-width: 210px;
 }
+
 .main-button:active {
-  transform:translateY(3px);
-  box-shadow:0 2px 0 #17649b;
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #17649b;
 }
-.main-button:disabled {opacity:.5;cursor:not-allowed}
+
+.main-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
 .result {
-  min-height:25px;
-  margin-top:13px;
-  color:var(--dark);
-  font-weight:bold;
+  margin-top: 13px;
+  font-weight: bold;
+  min-height: 25px;
+  color: var(--dark);
 }
+
 .status {
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:20px;
-  padding:13px;
-  border-radius:13px;
-  background:#f2f7fa;
-  font-size:13px;
+  margin-top: 20px;
+  padding: 13px;
+  border-radius: 13px;
+  background: #f2f7fa;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
 }
-.status span {display:inline-flex;gap:6px;align-items:center}
+
+.status span { display: inline-flex; gap: 6px; align-items: center; }
+
 .dot {
-  width:9px;height:9px;
-  display:inline-block;
-  border-radius:50%;
-  background:#d99b30;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d99b30;
+  display: inline-block;
 }
-.dot.connected {background:#23ad72}
+
+.dot.connected { background: #23ad72; }
+
 .settings {
-  margin-top:20px;
-  padding:13px;
-  border:1px solid #e0ebf2;
-  border-radius:14px;
+  margin-top: 20px;
+  border: 1px solid #e0ebf2;
+  border-radius: 14px;
+  padding: 13px;
 }
+
 .settings summary {
-  cursor:pointer;
-  color:var(--dark);
-  font-weight:bold;
+  cursor: pointer;
+  font-weight: bold;
+  color: var(--dark);
 }
+
 .settings-content {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:12px;
-  margin-top:15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+  align-items: center;
 }
+
 .small-button {
-  padding:9px 13px;
-  border:1px solid #c9dce9;
-  border-radius:10px;
-  background:white;
-  color:var(--dark);
+  border: 1px solid #c9dce9;
+  background: white;
+  color: var(--dark);
+  border-radius: 10px;
+  padding: 9px 13px;
 }
-.small-button:disabled {opacity:.5;cursor:not-allowed}
+
+.small-button:disabled { opacity: .5; }
+
 .switch-label {
-  display:flex;
-  align-items:center;
-  gap:7px;
-  font-size:14px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
 }
-.extra-actions {
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  gap:10px;
-  margin-top:15px;
-}
-.extra-button {
-  padding:11px 15px;
-  border:1px solid #c9dce9;
-  border-radius:12px;
-  background:white;
-  color:var(--dark);
-  font-weight:bold;
-}
-.extra-button:hover {background:#edf7ff}
-.help {
-  margin-top:10px;
-  color:#71899a;
-  font-size:12px;
-  line-height:1.5;
-}
+
 footer {
-  margin-top:20px;
-  color:#89a2b4;
-  font-size:11px;
-  letter-spacing:2px;
-  text-align:center;
+  text-align: center;
+  margin-top: 20px;
+  color: #89a2b4;
+  font-size: 11px;
+  letter-spacing: 2px;
 }
+
 @media(max-width:450px) {
-  body {padding:8px}
-  .app {padding:17px 12px}
-  .dice-stage {min-height:215px}
-  .dice.physical,.dice.technology {width:165px;height:165px}
-}
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-  }
+  body { padding: 8px; }
+  .app { padding: 17px 12px; }
+  .dice { width: 165px; height: 165px; }
 }
 </style>
 </head>
 
 <body>
 <main class="app">
+
 <header>
   <div class="logo">BITANDO PRESENTA</div>
   <h1>🎲 Dado Mágico</h1>
@@ -327,45 +268,46 @@ footer {
 <section class="section">
   <div class="section-title">1. ¿CUÁNTAS CARAS QUERÉS?</div>
   <div class="options" id="counts">
-    <button class="option active" data-count="6"><span class="big">6</span>caras</button>
-    <button class="option" data-count="10"><span class="big">10</span>caras</button>
-    <button class="option" data-count="15"><span class="big">15</span>caras</button>
+    <button class="option active" data-count="6">
+      <span class="big">6</span>caras
+    </button>
+    <button class="option" data-count="10">
+      <span class="big">10</span>caras
+    </button>
+    <button class="option" data-count="15">
+      <span class="big">15</span>caras
+    </button>
   </div>
 </section>
 
 <section class="section">
   <div class="section-title">2. ¿QUÉ TIPO DE DADO ELEGÍS?</div>
   <div class="types" id="types">
-    <button class="option active" data-type="numbers"><span class="big">123</span>Números</button>
-    <button class="option" data-type="icons"><span class="big">⭐ 🐱</span>Íconos</button>
+    <button class="option active" data-type="numbers">
+      <span class="big">123</span>Números
+    </button>
+    <button class="option" data-type="icons">
+      <span class="big">⭐ 🐱</span>Íconos
+    </button>
   </div>
 </section>
 
 <section class="game">
   <div class="section-title" id="gameLabel">TU DADO DE 6 CARAS</div>
-  <div class="dice-stage">
-    <div class="dice physical" id="dice" aria-live="polite" aria-label="Dado sin lanzar">
-      <span class="face-value" id="faceValue">?</span>
-    </div>
-  </div>
+  <div class="dice" id="dice" aria-live="polite" aria-label="Dado sin lanzar">?</div>
   <button class="main-button" id="rollButton">🎲 ¡LANZAR!</button>
-  <div class="result" id="result" aria-live="polite">¿Qué resultado te tocará?</div>
+  <div class="result" id="result" aria-live="polite">
+    ¿Qué resultado te tocará?
+  </div>
 </section>
 
 <section class="section">
-  <div class="section-title">3. ELEGÍ EL ESTILO DE TU DADO</div>
+  <div class="section-title">3. PERSONALIZÁ TU EXPERIENCIA</div>
   <div class="options" id="designs">
-    <button class="option active" data-design="physical">🎲 Dado 3D</button>
-    <button class="option" data-design="technology">✨ Tecnológico</button>
+    <button class="option active" data-design="classic">🔵 Clásico</button>
+    <button class="option" data-design="rainbow">🌈 Arcoíris</button>
   </div>
 </section>
-
-<div class="extra-actions" id="iconActions" hidden>
-  <button class="extra-button" id="pdfButton">📄 Descargar PDF de íconos</button>
-</div>
-<p class="help" id="pdfHelp" hidden>
-  El documento incluye los íconos seleccionados y sus equivalencias en patrones LED 5 × 5 para Micro:bit.
-</p>
 
 <details class="settings">
   <summary>⚙️ Más opciones y conexión</summary>
@@ -374,28 +316,21 @@ footer {
       <input type="checkbox" id="sound" checked>
       Activar sonidos
     </label>
-    <button class="small-button" id="connectButton">🔌 Conectar Micro:bit</button>
-    <button class="small-button" id="disconnectButton" disabled>Desconectar</button>
+    <button class="small-button" id="connectButton">
+      🔌 Conectar Micro:bit
+    </button>
+    <button class="small-button" id="disconnectButton" disabled>
+      Desconectar
+    </button>
   </div>
-  <p id="connectionMessage" class="help">
+  <p id="connectionMessage" style="font-size:12px;color:#66849a;">
     Modo pantalla: listo para jugar sin placa.
   </p>
-  <p class="help">
-    La conexión USB requiere un navegador compatible con Web Serial (como Chrome o Edge)
-    y una página alojada en HTTPS. La comunicación debe probarse con una Micro:bit real.
+  <p style="font-size:11px;color:#8ba0ae;">
+    La conexión USB requiere un navegador compatible con Web Serial y
+    una página alojada en HTTPS.
   </p>
 </details>
-
-<section class="section">
-  <div class="section-title">TU EXPERIENCIA TAMBIÉN NOS AYUDA</div>
-  <p class="help">
-    ¿Utilizaste Dado Mágico en una actividad? Nos gustaría conocer tu experiencia.
-    Tu participación es voluntaria.
-  </p>
-  <div class="extra-actions">
-    <button class="extra-button" id="surveyButton">💬 Compartir mi experiencia</button>
-  </div>
-</section>
 
 <div class="status">
   <span><i class="dot" id="statusDot"></i><b id="statusText">Sin placa conectada</b></span>
@@ -403,231 +338,183 @@ footer {
 </div>
 
 <footer>BITANDO · APRENDER · CREAR · JUGAR</footer>
+
 </main>
 
 <script>
 const $ = id => document.getElementById(id);
 
-/*
-  FUENTE ÚNICA DE DATOS:
-  Cada ícono contiene su dibujo, nombre y patrón LED 5x5.
-  El mismo orden se utiliza en el dado y en el PDF.
-*/
 const icons = [
-  {
-    emoji:"⭐", name:"Estrella",
-    pattern:["00100","10101","01110","11111","01010"]
-  },
-  {
-    emoji:"🐱", name:"Gato",
-    pattern:["10101","11111","11011","11111","01010"]
-  },
-  {
-    emoji:"🌳", name:"Árbol",
-    pattern:["00100","01110","11111","00100","00100"]
-  },
-  {
-    emoji:"❤️", name:"Corazón",
-    pattern:["01010","11111","11111","01110","00100"]
-  },
-  {
-    emoji:"🚀", name:"Cohete",
-    pattern:["00100","01110","11111","01110","01010"]
-  },
-  {
-    emoji:"☀️", name:"Sol",
-    pattern:["00100","10101","01110","10101","00100"]
-  },
-  {
-    emoji:"🌈", name:"Arcoíris",
-    pattern:["01110","10001","10001","00000","00000"]
-  },
-  {
-    emoji:"🐟", name:"Pez",
-    pattern:["00100","01110","11111","01110","00100"]
-  },
-  {
-    emoji:"⚽", name:"Pelota",
-    pattern:["01110","11011","10101","11011","01110"]
-  },
-  {
-    emoji:"🎵", name:"Música",
-    pattern:["00110","00101","00101","10110","11100"]
-  },
-  {
-    emoji:"🌸", name:"Flor",
-    pattern:["00100","10101","01110","10101","00100"]
-  },
-  {
-    emoji:"🦋", name:"Mariposa",
-    pattern:["11011","11111","01110","00100","01010"]
-  },
-  {
-    emoji:"🏠", name:"Casa",
-    pattern:["00100","01110","11111","10001","11111"]
-  },
-  {
-    emoji:"🍎", name:"Manzana",
-    pattern:["01110","11111","11111","11111","01110"]
-  },
-  {
-    emoji:"🐢", name:"Tortuga",
-    pattern:["00100","01110","11111","01110","01010"]
-  }
+  {emoji:"⭐", name:"Estrella", led:"estrella"},
+  {emoji:"🐱", name:"Gato", led:"gato"},
+  {emoji:"🌳", name:"Árbol", led:"arbol"},
+  {emoji:"❤️", name:"Corazón", led:"corazon"},
+  {emoji:"🚀", name:"Cohete", led:"cohete"},
+  {emoji:"☀️", name:"Sol", led:"sol"},
+  {emoji:"🌈", name:"Arcoíris", led:"arcoiris"},
+  {emoji:"🐟", name:"Pez", led:"pez"},
+  {emoji:"⚽", name:"Pelota", led:"pelota"},
+  {emoji:"🎵", name:"Música", led:"musica"},
+  {emoji:"🌸", name:"Flor", led:"flor"},
+  {emoji:"🦋", name:"Mariposa", led:"mariposa"},
+  {emoji:"🏠", name:"Casa", led:"casa"},
+  {emoji:"🍎", name:"Manzana", led:"manzana"},
+  {emoji:"🐢", name:"Tortuga", led:"tortuga"}
 ];
 
-let count=6;
-let type="numbers";
-let design="physical";
-let lastResult=null;
-let busy=false;
-
-let port=null;
-let reader=null;
-let writer=null;
-let readTask=null;
-let buffer="";
-let audioContext=null;
+let count = 6;
+let type = "numbers";
+let design = "classic";
+let lastResult = null;
+let busy = false;
+let port = null;
+let reader = null;
+let writer = null;
+let readTask = null;
+let buffer = "";
+let audioContext = null;
 
 function saveSettings() {
   try {
-    localStorage.setItem("bitando-dado-settings",JSON.stringify({
-      count,type,design,sound:$("sound").checked
-    }));
+    localStorage.setItem("bitando-dado-settings",
+      JSON.stringify({count,type,design,sound:$("sound").checked}));
   } catch(e) {}
 }
 
 function loadSettings() {
   try {
-    const s=JSON.parse(localStorage.getItem("bitando-dado-settings"));
-    if(!s) return;
-    if([6,10,15].includes(s.count)) count=s.count;
-    if(["numbers","icons"].includes(s.type)) type=s.type;
-    if(["physical","technology"].includes(s.design)) design=s.design;
-    $("sound").checked=s.sound!==false;
+    const s = JSON.parse(localStorage.getItem("bitando-dado-settings"));
+    if (!s) return;
+    if ([6,10,15].includes(s.count)) count = s.count;
+    if (["numbers","icons"].includes(s.type)) type = s.type;
+    if (["classic","rainbow"].includes(s.design)) design = s.design;
+    $("sound").checked = s.sound !== false;
   } catch(e) {}
 }
 
 function updateUI() {
   document.querySelectorAll("[data-count]").forEach(b =>
-    b.classList.toggle("active",Number(b.dataset.count)===count));
+    b.classList.toggle("active",Number(b.dataset.count) === count));
 
   document.querySelectorAll("[data-type]").forEach(b =>
-    b.classList.toggle("active",b.dataset.type===type));
+    b.classList.toggle("active",b.dataset.type === type));
 
   document.querySelectorAll("[data-design]").forEach(b =>
-    b.classList.toggle("active",b.dataset.design===design));
+    b.classList.toggle("active",b.dataset.design === design));
 
-  $("dice").className="dice "+design;
-  $("gameLabel").textContent=
-    "TU DADO DE "+count+" CARAS · "+(type==="numbers"?"NÚMEROS":"ÍCONOS");
+  $("dice").classList.toggle("rainbow",design === "rainbow");
+  $("gameLabel").textContent =
+    "TU DADO DE " + count + " CARAS · " +
+    (type === "numbers" ? "NÚMEROS" : "ÍCONOS");
 
-  $("rollButton").disabled=busy||!!port;
-  $("connectButton").disabled=!!port;
-  $("disconnectButton").disabled=!port;
-  $("modeText").textContent=port?"Control: Micro:bit":"Control: pantalla";
+  $("rollButton").disabled = busy || !!port;
+  $("connectButton").disabled = !!port;
+  $("disconnectButton").disabled = !port;
 
-  $("iconActions").hidden=type!=="icons";
-  $("pdfHelp").hidden=type!=="icons";
-}
-
-function resetDice() {
-  $("faceValue").textContent="?";
-  $("dice").setAttribute("aria-label","Dado sin lanzar");
-  $("result").textContent="¡Preparado para jugar!";
+  $("modeText").textContent = port ?
+    "Control: Micro:bit" : "Control: pantalla";
 }
 
 function setCount(n) {
-  count=n;
-  lastResult=null;
+  count = n;
+  lastResult = null;
   resetDice();
   updateUI();
   saveSettings();
 }
 
 function setType(t) {
-  type=t;
-  lastResult=null;
+  type = t;
+  lastResult = null;
   resetDice();
   updateUI();
   saveSettings();
 }
 
+function resetDice() {
+  $("dice").textContent = "?";
+  $("dice").setAttribute("aria-label","Dado sin lanzar");
+  $("result").textContent = "¡Preparado para jugar!";
+}
+
 function playTone(frequency,duration) {
-  if(!$("sound").checked) return;
+  if (!$("sound").checked) return;
   try {
-    audioContext=audioContext||
-      new (window.AudioContext||window.webkitAudioContext)();
-    if(audioContext.state==="suspended") audioContext.resume();
-    const oscillator=audioContext.createOscillator();
-    const gain=audioContext.createGain();
-    oscillator.frequency.value=frequency;
-    gain.gain.value=0.07;
+    audioContext = audioContext || new (window.AudioContext || window.webkitAudioContext)();
+    if (audioContext.state === "suspended") audioContext.resume();
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+    oscillator.frequency.value = frequency;
+    gain.gain.value = 0.07;
     oscillator.connect(gain);
     gain.connect(audioContext.destination);
     oscillator.start();
-    oscillator.stop(audioContext.currentTime+duration);
+    oscillator.stop(audioContext.currentTime + duration);
   } catch(e) {}
+}
+
+function renderResult(value) {
+  if (type === "numbers") {
+    $("dice").textContent = value;
+    $("dice").setAttribute("aria-label","Resultado: " + value);
+    $("result").textContent = "¡Salió el número " + value + "!";
+  } else {
+    const item = icons[value-1];
+    $("dice").textContent = item.emoji;
+    $("dice").setAttribute("aria-label","Resultado: " + item.name);
+    $("result").textContent = "¡" + item.name + "!";
+  }
+  lastResult = value;
+  playTone(700,0.12);
 }
 
 function randomResult() {
   return Math.floor(Math.random()*count)+1;
 }
 
-function renderResult(value) {
-  if(type==="numbers") {
-    $("faceValue").textContent=value;
-    $("dice").setAttribute("aria-label","Resultado: "+value);
-    $("result").textContent="¡Salió el número "+value+"!";
-  } else {
-    const item=icons[value-1];
-    $("faceValue").textContent=item.emoji;
-    $("dice").setAttribute("aria-label","Resultado: "+item.name);
-    $("result").textContent="¡"+item.name+"!";
-  }
-  lastResult=value;
-  playTone(700,0.12);
-}
-
 function roll() {
-  if(busy||port) return;
+  if (busy || port) return;
   startRoll();
 }
 
 function startRoll() {
-  if(busy) return;
-  busy=true;
+  if (busy) return;
+  busy = true;
   updateUI();
+
   $("dice").classList.add("rolling");
-  $("result").textContent="¡El dado está girando!";
+  $("result").textContent = "¡El dado está girando!";
   playTone(350,0.08);
 
-  let ticks=0;
-  const animation=setInterval(()=>{
-    const temp=randomResult();
-    $("faceValue").textContent=
-      type==="numbers"?temp:icons[temp-1].emoji;
+  let ticks = 0;
+  const animation = setInterval(() => {
+    const temp = randomResult();
+    if (type === "numbers") {
+      $("dice").textContent = temp;
+    } else {
+      $("dice").textContent = icons[temp-1].emoji;
+    }
     ticks++;
-
-    if(ticks>=14) {
+    if (ticks >= 12) {
       clearInterval(animation);
       $("dice").classList.remove("rolling");
-      renderResult(randomResult());
-      busy=false;
+      const result = randomResult();
+      renderResult(result);
+      busy = false;
       updateUI();
     }
-  },110);
+  },100);
 }
 
 document.querySelectorAll("[data-count]").forEach(b =>
-  b.addEventListener("click",()=>setCount(Number(b.dataset.count))));
+  b.addEventListener("click",() => setCount(Number(b.dataset.count))));
 
 document.querySelectorAll("[data-type]").forEach(b =>
-  b.addEventListener("click",()=>setType(b.dataset.type)));
+  b.addEventListener("click",() => setType(b.dataset.type)));
 
 document.querySelectorAll("[data-design]").forEach(b =>
-  b.addEventListener("click",()=>{
-    design=b.dataset.design;
+  b.addEventListener("click",() => {
+    design = b.dataset.design;
     updateUI();
     saveSettings();
   }));
@@ -635,217 +522,140 @@ document.querySelectorAll("[data-design]").forEach(b =>
 $("rollButton").addEventListener("click",roll);
 $("sound").addEventListener("change",saveSettings);
 
-/* PDF IMPRIMIBLE DE ÍCONOS Y PATRONES MICRO:BIT */
-function downloadIconPDF() {
-  if(type!=="icons") return;
+// -------------------------------
+// CONEXIÓN MICRO:BIT POR USB
+// -------------------------------
 
-  const selected=icons.slice(0,count);
-  const rows=selected.map((item,index)=>{
-    const cells=item.pattern.map(row=>
-      `<span class="led-row">${row.split("").map(bit=>
-        `<i class="${bit==="1"?"on":"off"}"></i>`
-      ).join("")}</span>`
-    ).join("");
-
-    return `
-      <article class="item">
-        <div class="number">${index+1}</div>
-        <div class="emoji">${item.emoji}</div>
-        <div class="name">${item.name}</div>
-        <div class="matrix">${cells}</div>
-      </article>`;
-  }).join("");
-
-  const page=window.open("","_blank");
-  if(!page) {
-    alert("El navegador bloqueó la ventana. Permití las ventanas emergentes para descargar el documento.");
-    return;
-  }
-
-  page.document.write(`<!DOCTYPE html>
-  <html lang="es">
-  <head>
-  <meta charset="UTF-8">
-  <title>BITANDO - Patrones de íconos Micro:bit</title>
-  <style>
-    *{box-sizing:border-box}
-    body{font-family:Arial,sans-serif;color:#203c50;margin:25px}
-    h1{text-align:center;color:#17649b;margin-bottom:5px}
-    .subtitle{text-align:center;margin-top:0;color:#66849a}
-    .intro{font-size:13px;line-height:1.5;margin:18px 0}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-    .item{border:1px solid #b9d5e7;border-radius:10px;padding:10px;
-      display:grid;grid-template-columns:25px 45px 1fr;align-items:center;gap:5px;
-      break-inside:avoid;min-height:105px}
-    .number{font-weight:bold;color:#17649b}
-    .emoji{text-align:center;font-size:29px}
-    .name{font-weight:bold;font-size:14px}
-    .matrix{grid-column:2/4;display:flex;flex-direction:column;gap:3px;
-      align-items:center;margin-top:5px}
-    .led-row{display:flex;gap:3px}
-    .led-row i{width:9px;height:9px;border-radius:50%;display:block}
-    .led-row .on{background:#17649b}
-    .led-row .off{background:#e1e9ee;border:1px solid #b8c8d2}
-    .note{font-size:11px;color:#60798a;margin-top:18px;line-height:1.5}
-    .print{display:block;margin:0 auto 20px;padding:10px 18px;
-      border:0;border-radius:8px;background:#2389c9;color:white;
-      font-weight:bold;cursor:pointer}
-    @media print{
-      body{margin:10mm}
-      .print{display:none}
-      .grid{gap:8px}
-      .item{min-height:95px}
-    }
-  </style>
-  </head>
-  <body>
-    <button class="print" onclick="window.print()">Imprimir / Guardar como PDF</button>
-    <h1>BITANDO · Dado Mágico</h1>
-    <p class="subtitle">Íconos y patrones LED para Micro:bit</p>
-    <p class="intro">
-      Esta guía presenta los ${count} íconos del dado en el mismo orden
-      en que aparecen en la aplicación. Cada matriz representa el patrón
-      de luces de la pantalla LED 5 × 5 de Micro:bit.
-    </p>
-    <div class="grid">${rows}</div>
-    <p class="note">
-      Referencia: cada cuadrícula contiene 5 columnas y 5 filas.
-      Un punto azul representa un LED encendido y un punto claro representa
-      un LED apagado. Los dibujos de esta guía son representaciones
-      simplificadas para su programación en Micro:bit.
-    </p>
-    <p class="note">BITANDO · Aprender · Crear · Jugar</p>
-  </body>
-  </html>`);
-  page.document.close();
-}
-
-$("pdfButton").addEventListener("click",downloadIconPDF);
-
-/* ENCUESTA DOCENTE */
-const surveyURL="https://forms.gle/9T4TyyC9Kim1x7Dz6";
-$("surveyButton").addEventListener("click",()=>{
-  window.open(surveyURL,"_blank","noopener");
-});
-
-/* CONEXIÓN MICRO:BIT POR USB */
 function setConnection(connected,message) {
   $("statusDot").classList.toggle("connected",connected);
-  $("statusText").textContent=
-    connected?"Micro:bit conectada":"Sin placa conectada";
-  $("connectionMessage").textContent=message;
+  $("statusText").textContent =
+    connected ? "Micro:bit conectada" : "Sin placa conectada";
+  $("connectionMessage").textContent = message;
   updateUI();
 }
 
 async function connectMicrobit() {
-  if(!("serial" in navigator)) {
-    $("connectionMessage").textContent=
+  if (!("serial" in navigator)) {
+    $("connectionMessage").textContent =
       "Este navegador no permite conexión Web Serial. Probá con Chrome o Edge.";
     return;
   }
 
   try {
-    port=await navigator.serial.requestPort();
+    port = await navigator.serial.requestPort();
     await port.open({baudRate:115200});
-    writer=port.writable.getWriter();
-    setConnection(true,
-      "¡Micro:bit conectada! Presioná el botón A de la placa para lanzar.");
-    readTask=readSerial();
+
+    writer = port.writable.getWriter();
+    setConnection(true,"¡Micro:bit conectada! Presioná el botón A de la placa para lanzar.");
+
+    readTask = readSerial();
   } catch(error) {
-    port=null;
-    writer=null;
-    setConnection(false,"No se pudo conectar: "+error.message);
+    port = null;
+    writer = null;
+    setConnection(false,"No se pudo conectar: " + error.message);
   }
 }
 
 async function readSerial() {
+  // Guardamos el lector localmente para poder liberar siempre su bloqueo,
+  // incluso cuando se inicia una desconexión desde el botón.
+  let activeReader = null;
+
   try {
-    reader=port.readable.getReader();
-    const decoder=new TextDecoder();
+    activeReader = port.readable.getReader();
+    reader = activeReader;
+    const decoder = new TextDecoder();
 
-    while(true) {
-      const {value,done}=await reader.read();
-      if(done) break;
-      if(!value) continue;
+    while (true) {
+      const {value,done} = await activeReader.read();
+      if (done) break;
+      if (!value) continue;
 
-      buffer+=decoder.decode(value,{stream:true});
-      const lines=buffer.split(/\r?\n/);
-      buffer=lines.pop();
+      buffer += decoder.decode(value,{stream:true});
+      const lines = buffer.split(/\r?\n/);
+      buffer = lines.pop();
 
-      for(const line of lines) {
-        if(line.trim()==="ROLL"&&!busy) {
+      for (const line of lines) {
+        if (line.trim() === "ROLL" && !busy) {
           await handleBoardRoll();
         }
       }
     }
   } catch(error) {
-    if(port) setConnection(false,"Se interrumpió la comunicación USB.");
+    if (port) setConnection(false,"Se interrumpió la comunicación USB.");
   } finally {
-    if(reader) {
-      reader.releaseLock();
-      reader=null;
+    if (activeReader) {
+      try { activeReader.releaseLock(); } catch(e) {}
     }
+    if (reader === activeReader) reader = null;
   }
 }
 
 async function handleBoardRoll() {
-  if(busy||!writer) return;
-
-  busy=true;
+  if (busy || !writer) return;
+  busy = true;
   updateUI();
+
+  // La placa solicita el lanzamiento.
+  // El navegador genera el resultado y lo devuelve.
+  const result = randomResult();
   $("dice").classList.add("rolling");
-  $("result").textContent="Lanzamiento desde Micro:bit...";
+  $("result").textContent = "Lanzamiento desde Micro:bit...";
+
   playTone(350,0.08);
 
-  const result=randomResult();
-  await new Promise(resolve=>setTimeout(resolve,1200));
+  await new Promise(resolve => setTimeout(resolve,1200));
 
   $("dice").classList.remove("rolling");
   renderResult(result);
 
-  const message=(type==="numbers"?"N:":"I:")+result+"\n";
+  const message = (type === "numbers" ? "N:" : "I:") + result + "\n";
 
   try {
     await writer.write(new TextEncoder().encode(message));
   } catch(error) {
-    $("connectionMessage").textContent=
+    $("connectionMessage").textContent =
       "Error al enviar el resultado a Micro:bit.";
   }
 
-  busy=false;
+  busy = false;
   updateUI();
 }
 
 async function disconnectMicrobit() {
-  if(!port) return;
+  if (!port) return;
+
+  const portToClose = port;
 
   try {
-    if(reader) {
-      await reader.cancel();
-      reader=null;
-    }
-    if(readTask) await readTask;
-    if(writer) {
-      writer.releaseLock();
-      writer=null;
-    }
-    await port.close();
-  } catch(e) {}
+    // Cancelamos la lectura, pero dejamos que readSerial libere su propio lector.
+    if (reader) await reader.cancel();
+    if (readTask) await readTask;
 
-  port=null;
-  reader=null;
-  writer=null;
-  readTask=null;
-  buffer="";
+    if (writer) {
+      writer.releaseLock();
+      writer = null;
+    }
+
+    await portToClose.close();
+  } catch(error) {
+    // Aunque el navegador informe un error al cerrar, restablecemos la interfaz.
+  }
+
+  port = null;
+  reader = null;
+  writer = null;
+  readTask = null;
+  buffer = "";
   setConnection(false,"Modo pantalla: listo para jugar sin placa.");
 }
 
 $("connectButton").addEventListener("click",connectMicrobit);
 $("disconnectButton").addEventListener("click",disconnectMicrobit);
 
-if("serial" in navigator) {
-  navigator.serial.addEventListener("disconnect",()=>{
-    if(port) disconnectMicrobit();
+if ("serial" in navigator) {
+  navigator.serial.addEventListener("disconnect",() => {
+    if (port) disconnectMicrobit();
   });
 }
 
@@ -855,4 +665,3 @@ resetDice();
 </script>
 </body>
 </html>
-
